@@ -1,0 +1,209 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;overscroll-behavior:none;height:100%;overflow:hidden;background:#20101a;color:#fff8e4;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:700;user-select:none;-webkit-user-select:none;touch-action:none}
+[hidden]{display:none!important}
+button{cursor:pointer;position:relative;font:inherit;color:inherit;touch-action:none;border:0;padding:0;background:none;letter-spacing:.04em}
+button:focus-visible{outline:3px solid #ffcf37;outline-offset:4px}
+button:active:not(:disabled){translate:0 3px}
+#scene,#app,section{position:absolute;inset:0}
+#scene{background:linear-gradient(transparent 60%,#2d090747),url(shop.webp) center/100% 100%}
+#app{--top:max(env(safe-area-inset-top),16px);--bottom:max(env(safe-area-inset-bottom),16px);isolation:isolate}
+nav{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;top:var(--top);left:2.3%;right:2.3%;pointer-events:none}
+nav>*{pointer-events:auto}
+nav svg{width:24px;height:24px}
+.space{flex:1;pointer-events:none}
+.round,#best,.dark{display:flex;align-items:center;justify-content:center;background:#100f20df;border:2px solid #f3d28d;box-shadow:0 3px 0 #1f0d0d96;border-radius:40px;height:46px;padding:0 17px;gap:5px;font-weight:800}
+#best b{color:#ffdb68;font:900 23px Arial;margin-left:4px}
+.round{width:46px;padding:0;font:900 26px Arial}
+#menu{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(3.15vh,34px);padding:calc(var(--top) + 2vh) 0 var(--bottom)}
+h1,h2{margin:0;text-align:center}
+h1{width:min(65vw,66vh,750px);transform:rotate(-3deg);filter:drop-shadow(1px 5px 2px #09031ba8)}
+h1 img{width:100%;display:block;pointer-events:none}
+h2{font-size:clamp(20px,3vh,36px);font-weight:900;letter-spacing:.08em;text-shadow:0 3px 1px #2b110b,1px 1px 6px #2b110b}
+.prompt{display:flex;align-items:center;gap:.7em;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;-webkit-text-stroke:.7px}
+.prompt:before,.prompt:after{content:"";width:2.5em;height:.09em;background:linear-gradient(90deg,transparent,#ffd678);box-shadow:0 1px #461719}
+.prompt:after{transform:rotate(180deg)}
+.choices{display:flex;width:min(96vw,133vh,1500px);align-items:end;justify-content:center}
+.choice{width:33.333%;display:flex;align-items:center;flex-direction:column;isolation:isolate}
+.bowl,.tools{display:block;background:url(bowls.webp) 0 0/200% 200%;aspect-ratio:1.5;flex:none;pointer-events:none}
+.bowl{width:99%;transform-origin:50% 90%;transition:transform .22s,filter .22s;filter:drop-shadow(0 10px 5px #2d080689);margin-bottom:1.4vh}
+.b2{background-position:100% 0}.b3{background-position:0 100%}
+.tools{background-position:100% 100%;height:1.75em;filter:drop-shadow(0 2px 1px #4d150a);margin-left:-.7em;margin-right:-.07em;transform:rotate(-8deg)}
+.choice[aria-pressed=true] .bowl{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 0 3px #fff4b3) drop-shadow(0 0 13px #ffb600) drop-shadow(0 10px 5px #5f160c88)}
+.choice:before{content:"";position:absolute;bottom:18%;width:80%;height:29%;background:radial-gradient(ellipse,#3a0e05b8,transparent 68%);z-index:-1}
+.choice span,.paper{background:repeating-linear-gradient(171deg,#e2b6750c 1px,transparent 3px,transparent 6px),linear-gradient(115deg,#ffedba,#fff6d9 50%,#ffdf9d);color:#381d10;border:3px solid #512207;box-shadow:inset 0 0 0 3px #fce7ac,inset 0 0 0 4px #be883d,0 5px 0 #592713,0 8px 9px #38100396;border-radius:8px}
+.choice span{position:relative;width:79%;display:grid;padding:clamp(8px,1.42vh,22px) 0;gap:.25em;place-items:center}
+.choice b{font:900 clamp(19px,min(2.2vw,3.2vh),38px)/1.35 "Hiragino Mincho ProN","Yu Mincho",serif;-webkit-text-stroke:.8px}
+.choice small{font-size:clamp(13px,min(1.25vw,1.8vh),19px);letter-spacing:.05em}
+.choice[aria-pressed=true] span{color:#fff6db;background:linear-gradient(165deg,#c02a13,#981807);border-color:#6c1c06;box-shadow:inset 0 0 0 3px #a2210f,inset 0 0 0 5px #ffda73,0 5px #5a210a,0 8px 10px #43110491}
+.choice[aria-pressed=true] span:after{content:"✓";position:absolute;display:grid;place-items:center;right:-.5em;top:-.55em;width:1.45em;height:1.45em;border-radius:50%;background:#ffd550;color:#862006;font:bold clamp(19px,2.7vh,32px) Arial;box-shadow:0 0 0 2px #762009,0 3px 3px #512207}
+.primary{display:flex;align-items:center;justify-content:center;gap:.2em;text-shadow:0 2px #711408;min-height:clamp(56px,8.3vh,90px);width:min(86vw,48vh,480px);font-weight:900;font-size:clamp(21px,3.3vh,36px);letter-spacing:.07em;color:#fff8df;border:3px solid #531407;box-shadow:inset 0 0 0 3px #ffd681,inset 0 0 0 5px #de4421,0 5px #6b200b,0 9px 13px #2e08068a;border-radius:100px;background:linear-gradient(#f75625,#d72a0d 53%,#b41707)}
+#start{margin-top:1.45vh}
+@media(hover:hover){button:hover{filter:brightness(1.1)}.choice:not([aria-pressed=true]):hover .bowl{transform:translateY(-3%)}}
+body.play #scene{filter:brightness(.55)}
+#game{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7dvh;padding:var(--top) 0 var(--bottom)}
+#steps{display:flex;justify-content:center;gap:6px;width:min(45vw,480px)}
+#steps span{border:1px solid #bb8e55;border-radius:6px;flex:1;text-align:center;padding:6px 0;background:#181423;font-size:16px}
+#steps span.on{color:#431909;background:#ffd361;border-color:#ffebaf}
+#steps .done{color:#eacc85}
+#order{font-size:clamp(17px,min(4.5vw,2.8vh),29px);letter-spacing:.025em;line-height:1.55}
+#iron{position:relative;width:min(96vw,calc(100dvh - 310px),69dvh);aspect-ratio:1;flex:none;border-radius:16px;padding:8px;background:linear-gradient(130deg,#5b5048,#e4d3b4 15%,#574d45 23%,#ddc6a3 34%,#9c8872 50%,#514437 58%,#ded4b9 78%,#7d6954);box-shadow:0 0 0 3px #281b19,0 7px 0 2px #302722,0 14px 25px #0008,inset 0 0 0 2px #e5cfaa}
+canvas{display:block;width:100%;height:100%;border-radius:10px;touch-action:none;cursor:crosshair;background:#201d19}
+#flash{position:absolute;pointer-events:none;top:14%;width:100%;left:0;text-align:center;font-size:clamp(24px,4.5vh,52px);font-weight:900;color:#ffec9e;text-shadow:0 3px #410900,0 2px 6px #411000;-webkit-text-stroke:1px #5c1605;paint-order:stroke fill;transform:rotate(-6deg)}
+#flash.bad{color:#fff;padding:.1em;background:#c82611ed}
+#controls{width:min(87vw,480px);text-align:center}
+#readout{display:flex;justify-content:space-between;text-shadow:0 1px 4px black;font-size:clamp(16px,2vh,21px)}
+#value{color:#ffe290}
+#meter{background:#180e13;border:2px solid #f3d395;height:18px;border-radius:22px;position:relative;margin:6px 0 1.7dvh}
+#meter i,#meter em{display:block;position:absolute;height:100%;border-radius:8px;background:linear-gradient(#ffda6d,#ef7c0a)}
+#meter em{background:#70e0a5ad;border:2px solid #c8ffb7;top:-5px;height:calc(100% + 10px);border-radius:4px}
+#action{margin:auto;font-size:clamp(19px,2.65vh,26px);min-height:clamp(53px,7.4dvh,75px)}
+#action:disabled{background:#483930;box-shadow:inset 0 0 0 3px #c19662,0 4px #24180f;color:#eddbbf;cursor:default}
+dialog{margin:auto;width:min(91vw,445px);max-height:93dvh;overflow:auto;touch-action:pan-y;padding:clamp(20px,3.6vh,35px) clamp(20px,5vw,36px);text-align:center}
+dialog::backdrop{background:#100a14aa;backdrop-filter:blur(3px)}
+dialog h2{color:#9e230e;text-shadow:none;font-size:27px}
+dialog p,ol{line-height:1.65;font-size:16px}
+ol{text-align:left;padding-left:1.45em}
+li{margin:.7em 0}
+dialog .primary{width:100%;font-size:21px;min-height:56px;margin:15px auto 4px}
+.sub{margin-top:16px;text-decoration:underline;text-underline-offset:4px;padding:4px}
+.grade{font:900 clamp(34px,6.4vh,62px) "Hiragino Mincho ProN",serif;color:#ad210b;-webkit-text-stroke:1px;transform:rotate(-4deg)}
+.points{font:900 clamp(40px,7vh,70px) Arial;color:#261622}
+.points small{font-size:22px}
+.note{color:#9b220d;font-size:19px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;border-bottom:1px dashed #b09163;padding:5px}
+@media(max-aspect-ratio: 9/10){
+ #scene{background-size:100% 100%,135% 100%}
+ nav{left:4%;right:4%;gap:8px}
+ .round,#best,.dark{height:40px;font-size:14px}
+ .round{width:40px;font-size:23px}
+ #menu{padding-top:calc(var(--top) + 44px);gap:1.9dvh}
+ h1{width:min(81vw,46dvh)}
+ .prompt{font-size:clamp(17px,2.55dvh,26px)}
+ .choices{flex-direction:column;align-items:center;gap:.95dvh;width:min(97vw,67dvh)}
+ .choice{width:100%;flex-direction:row;justify-content:center}
+ .bowl{width:43%;margin:0 -2% 0 -3%;z-index:2}
+ .choice span{width:53%;padding:1.25dvh 0;gap:3px}
+ .choice b{font-size:clamp(17px,min(5.1vw,2.75dvh),31px)}
+ .choice small{font-size:clamp(12px,min(3.35vw,1.9dvh),19px)}
+ .choice:before{left:0;width:41%;bottom:-5%;height:30%}
+ #start{margin:1.2dvh 0 2dvh}
+ #steps{width:86vw}
+ #game{padding-top:calc(var(--top) + 45px);gap:2dvh}
+ #iron{width:min(96vw,calc(100dvh - 335px))}
+}
+@media(max-height:690px) and (orientation:portrait){
+ #game{gap:1.3dvh}
+ #iron{width:min(96vw,calc(100dvh - 286px))}
+ #menu{gap:1.25dvh}
+ #steps span{padding:3px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ nav{top:9px}
+ #menu{padding:6px 0 12px;gap:1.9dvh}
+ .round,#best,.dark{height:36px;font-size:15px;padding:0 10px}
+ .round{width:36px;font-size:21px;padding:5px}
+ .choices{width:125dvh}
+ .choice span{padding:6px 0;gap:0;width:90%}
+ .choice b{font-size:clamp(14px,3.75dvh,21px)}
+ .choice small{display:none}
+ .primary,#action{min-height:44px;font-size:18px}
+ .prompt{font-size:17px}
+ #game{padding:42px 2% 0 51%;gap:4dvh}
+ #steps,#controls,#action{width:100%}
+ #iron{position:absolute;width:min(45vw,79dvh);left:3%;bottom:5dvh}
+}
+.verdict{display:flex;align-items:center;justify-content:space-evenly;margin:8px 0 5px}
+#finished{width:min(27vw,15dvh,118px);height:auto;border:3px solid #83401d;border-radius:50%;cursor:default;box-shadow:0 3px 5px #521c1155}
+.grade{font-size:clamp(29px,min(9vw,5.3dvh),48px)}
+.points{font-size:clamp(38px,6.5dvh,61px)}
+@media(max-height:660px){
+ dialog p,dialog ol{font-size:14px;margin:6px 0}
+ dialog .line{padding:3px}
+ dialog .sub{margin-top:8px}
+ dialog .primary{min-height:45px;margin-top:9px}
+ .note{margin-bottom:4px}
+}
+#meter[hidden]+#action{margin-top:1.8dvh}
+.report{margin:0 0 .55em;font-size:15px}
+#sheet .line{font-size:16px}
+#content p{margin:.6em 0}
+#flash:empty{display:none}
+html,body{height:100dvh}
+#app,#scene{height:100dvh;bottom:auto}
+body,html{touch-action:pan-y}
+nav,#game,#menu,button,#pan{touch-action:none}
+img{pointer-events:none;-webkit-user-drag:none}
+#meter{transition:none}
+#meter[hidden]{display:block!important;visibility:hidden}
+#meter[hidden]+#action{margin:auto}
+#readout{font-variant-numeric:tabular-nums}
+#action,#start{white-space:nowrap}
+dialog{overscroll-behavior:contain;max-height:calc(100dvh - var(--top) - var(--bottom));-webkit-overflow-scrolling:touch}
+dialog .sub{min-height:44px}
+#iron{isolation:isolate}
+#pan{display:block}
+@media (orientation:portrait) and (max-width:850px){
+ #app{--top:max(10px,env(safe-area-inset-top));--bottom:max(14px,env(safe-area-inset-bottom));--room:calc(100dvh - var(--top) - var(--bottom))}
+ #scene{background-size:100% 100%,111% 100%}
+ .round,.dark,#best{height:44px}
+ .round{width:44px}
+ nav{gap:9px;left:4%;right:4%}
+ #menu{padding:calc(var(--top) + 52px) 0 calc(var(--bottom) + 8px);gap:clamp(6px,1.55dvh,18px)}
+ h1{width:min(88vw,calc(var(--room)*.451))}
+ .prompt{font-size:clamp(17px,2.55dvh,29px)}
+ .choices{width:min(97vw,calc(var(--room)*.576));gap:1.25dvh;flex-direction:column}
+ .choice{width:100%;flex-direction:row;justify-content:center}
+ .bowl{width:43%;margin:0 -2% 0 -3%;z-index:2}
+ .choice span{width:53%;padding:1.2dvh 0;gap:3px}
+ .choice b{font-size:clamp(16px,min(5.1vw,2.75dvh),31px)}
+ .choice small{font-size:clamp(12px,min(3.35vw,1.9dvh),19px);letter-spacing:0}
+ #start{margin:1.4dvh 0 0;width:min(83vw,425px);font-size:clamp(20px,3.1dvh,29px);height:clamp(54px,8dvh,76px);min-height:0;flex:none}
+ #game{padding:calc(var(--top) + 54px) 0 calc(var(--bottom) + 6px);gap:clamp(9px,1.75dvh,22px)}
+ #order{font-size:clamp(15px,4.45vw,25px);white-space:nowrap;letter-spacing:0}
+ #steps{width:min(89vw,540px)}
+ #steps span{font-size:clamp(14px,2.05dvh,18px);padding:5px 0}
+ #iron{width:min(96vw,calc(var(--room) - 275px),720px);padding:6px}
+ #controls{width:min(90vw,540px)}
+ #action{width:100%;height:clamp(54px,7.65dvh,75px);font-size:clamp(19px,2.9dvh,26px)}
+ #meter{height:14px;margin:6px 0 1.8dvh}
+ #flash{font-size:clamp(23px,7.7vw,39px)}
+}
+@media (orientation:portrait) and (max-height:700px){
+ #game{gap:9px}
+ #iron{width:min(96vw,calc(var(--room) - 241px))}
+ #steps span{padding:3px 0}
+ #menu{gap:1dvh}
+ .choices{gap:1.1dvh}
+ #meter{margin:5px 0 9px;height:12px}
+ #action,#start{min-height:48px;height:49px}
+ #readout{font-size:15px}
+}
+@media (orientation:portrait) and (max-height:555px){
+ #menu{gap:5px}
+ h1{width:34dvh}
+ .choices{width:min(98vw,290px)}
+ .bowl{width:32%}
+ .choice span{width:61%;padding:6px 0}
+ .choice small{display:none}
+ .prompt{font-size:15px}
+ #steps{display:none}
+ #iron{width:min(95vw,calc(var(--room) - 204px))}
+}
+@media (orientation:landscape) and (max-height:610px){
+ #app{--lx:max(16px,env(safe-area-inset-left));--rx:max(16px,env(safe-area-inset-right))}
+ nav{left:var(--lx);right:var(--rx);top:max(6px,env(safe-area-inset-top))}
+ #game{padding:46px var(--rx) max(6px,env(safe-area-inset-bottom)) 52%;gap:clamp(6px,2.6dvh,14px)}
+ #iron{width:min(calc(50vw - var(--lx) - 10px),calc(100dvh - 60px - env(safe-area-inset-bottom)));left:var(--lx);bottom:max(10px,env(safe-area-inset-bottom));padding:5px}
+ #menu{padding:6px 0 max(12px,env(safe-area-inset-bottom))}
+ #steps span{padding:3px 0;font-size:14px}
+ #order{font-size:clamp(14px,2.32vw,20px)}
+ #action,#start{font-size:17px;min-height:44px}
+ #start{width:min(50vw,250px)}
+ #readout{font-size:14px}
+ #meter{height:12px}
+ .choices{width:min(92vw,125dvh)}
+ .choice b{font-size:clamp(13px,3.75dvh,21px)}
+ .round,.dark,#best{height:38px}
+ .round{width:38px}
+ #start{margin-top:4px}
+}
