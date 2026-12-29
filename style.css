@@ -207,3 +207,15 @@ dialog .sub{min-height:44px}
  .round{width:38px}
  #start{margin-top:4px}
 }
+
+.share-x{
+ display:flex;align-items:center;justify-content:center;min-height:46px;
+ width:100%;margin:10px auto 12px;border-radius:40px;
+ background:#101013;color:#fff;text-decoration:none;
+ font-size:16px;font-weight:800;letter-spacing:.05em;touch-action:manipulation
+}
+.share-x:focus-visible{outline:3px solid #a32910;outline-offset:3px}
+.share-x:active{transform:translateY(2px)}
+@media(max-height:700px){
+ .share-x{min-height:44px;margin:6px auto}
+}
