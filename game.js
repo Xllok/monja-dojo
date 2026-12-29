@@ -372,6 +372,23 @@ function tick(dt){
  updateHUD();sizzle(stage<2?.052:stage===2?.075+poured*.12:.16);
  if(Math.random()<dt*5)fx(rnd(900,2900),.055,rnd(.065,.2),true);
 }
+function shareResult(recipe,points,rank,state,summary){
+ const intent=new URL('https://twitter.com/intent/tweet');
+ intent.searchParams.set('text',[
+  recipe+'もんじゃで'+points+'点！ 判定は「'+rank+'」',
+  state+'　'+summary,
+  '',
+  'あなたは何点取れる？ #もんじゃ道場'
+ ].join('\n'));
+ intent.searchParams.set('url','https://xllok.github.io/monja-dojo/');
+ const link=document.createElement('a');
+ link.className='share-x';
+ link.href=intent.href;
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+ link.textContent='Xで結果をシェア';
+ return link
+}
 function finish(failed=false){
  if(stage!==3&&!(stage===2&&failed))return;
  stage=4;drag=hand=null;sizzle(0);fx(failed?175:390,.24);
@@ -405,6 +422,7 @@ function finish(failed=false){
  render();
  const summary=quantity+' mL 注いで、'+(spill?dir+'から '+waste+' mL 流出':'こぼれなし！');
  popup('<div>'+recipes[pick]+'もんじゃ　'+(record?'最高記録！':'最高 '+best+'点')+'</div><div class="verdict"><canvas id="finished" width="260" height="260" aria-label="調理の結果"></canvas><div><div class="grade">'+rank+'</div><div class="points">'+points+'<small> 点</small></div></div></div><div class="note">'+state+'</div><div class="report">'+summary+'</div>'+rows+(sum>points?'<div class="line"><span>仕上がり減点</span><b>−'+(sum-points)+'</b></div>':'')+'<p>'+advice+'</p>',[['もう一度焼く',newGame],['ほかの具材を選ぶ',goMenu]]);
+ $('#content .report').after(shareResult(recipes[pick],points,rank,state,summary));
  const photo=$('#finished');if(photo?.getContext)photo.getContext('2d').drawImage(pan,0,0,pan.width,pan.height,0,0,260,260);
 }
 function dot(c,x,y,r,col,sy=r){
